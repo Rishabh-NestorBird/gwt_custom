@@ -1,33 +1,28 @@
-### Wholesale Distribution
+# GWT Custom
 
-Custom development for Global Wholesale Traders
+ERPNext assignment: Wholesale Distribution Management System
+Company: Global Wholesale Traders
 
-### Installation
+## What I did
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+I set up the full business flow in ERPNext (company, items, customers, suppliers, purchase, sales, stock, accounts, returns, users and permissions) and made a custom app for the development part.
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app gwt_custom
+## Custom development (in this repo)
+
+- Custom field "Minimum Stock Level" on Item
+- Client script: shows a warning when stock is below minimum level (`public/js/item.js`)
+- Sales Order cannot be submitted if customer crosses credit limit (`wholesale_distribution/credit_limit.py`)
+- Workflow for Purchase Order approval (`wholesale_distribution/setup.py`)
+- Notification when a Sales Invoice is submitted (`wholesale_distribution/setup.py`)
+- Custom report: Customer Wise Sales (`wholesale_distribution/report/customer_wise_sales`)
+- API to get item stock warehouse wise (`wholesale_distribution/api.py`)
+
+## How to install
+
+```
+bench get-app https://github.com/Rishabh-NestorBird/gwt_custom.git --branch main
+bench --site <site> install-app gwt_custom
+bench --site <site> migrate
+bench --site <site> execute gwt_custom.wholesale_distribution.setup.run
 ```
 
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
-
-```bash
-cd apps/gwt_custom
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### License
-
-mit
