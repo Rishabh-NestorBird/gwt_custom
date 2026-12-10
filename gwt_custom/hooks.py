@@ -277,3 +277,16 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doctype_js = {"Item": "public/js/item.js"}
+
+doc_events = {
+    "Sales Order": {
+        "before_submit": "gwt_custom.wholesale_distribution.credit_limit.check_credit_limit"
+    }
+}
+
+fixtures = [
+    {"dt": "Custom Field", "filters": [["name", "in", ["Item-custom_minimum_stock_level"]]]},
+    {"dt": "Workflow", "filters": [["name", "in", ["Purchase Order Approval"]]]},
+    {"dt": "Notification", "filters": [["name", "in", ["Sales Invoice Submitted"]]]},
+]
